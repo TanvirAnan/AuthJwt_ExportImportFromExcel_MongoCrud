@@ -8,8 +8,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.EntityFrameworkCore;
-using Microsoft.Extensions.DependencyInjection;
-using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.Caching.StackExchangeRedis;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
@@ -29,7 +28,7 @@ builder.Services.AddSwaggerGen(c =>
  Scheme = "bearer",
  BearerFormat = "JWT",
  In = ParameterLocation.Header,
- Description = "Paste the JWT token (no 'Bearer ' prefix)",
+ Description = "Paste JWT",
  Reference = new OpenApiReference { Type = ReferenceType.SecurityScheme, Id = "Bearer" }
  };
  c.AddSecurityDefinition("Bearer", bearer);
@@ -51,6 +50,13 @@ builder.Services.AddValidatorsFromAssembly(appAssembly);
 
 builder.Services.AddDbContext<ApplicationDbContext>(opt =>
  opt.UseNpgsql(builder.Configuration.GetConnectionString("Database")));
+
+// Redis distributed cache
+builder.Services.AddStackExchangeRedisCache(options =>
+{
+ options.Configuration = builder.Configuration.GetConnectionString("Redis");
+ options.InstanceName = "auth:";
+});
 
 // JWT auth
 var jwt = builder.Configuration.GetSection("JwtSettings");
@@ -82,7 +88,6 @@ builder.Services.AddAuthorization(options =>
  .Build();
 });
 
-builder.Services.AddDistributedMemoryCache();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 
 var app = builder.Build();

@@ -12,7 +12,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Infrastructure.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20251119065656_InitialCreate")]
+    [Migration("20251122120230_InitialCreate")]
     partial class InitialCreate
     {
         /// <inheritdoc />
@@ -33,8 +33,8 @@ namespace Infrastructure.Migrations
                     b.Property<DateTimeOffset>("CreatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<long>("CreatedBy")
-                        .HasColumnType("bigint");
+                    b.Property<Guid>("CreatedBy")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Email")
                         .IsRequired()
@@ -54,8 +54,8 @@ namespace Infrastructure.Migrations
                     b.Property<DateTimeOffset>("LastUpdatedAt")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<long>("LastUpdatedBy")
-                        .HasColumnType("bigint");
+                    b.Property<Guid>("LastUpdatedBy")
+                        .HasColumnType("uuid");
 
                     b.Property<string>("Password")
                         .IsRequired()
@@ -81,14 +81,14 @@ namespace Infrastructure.Migrations
                         new
                         {
                             Id = new Guid("11111111-1111-1111-1111-111111111111"),
-                            CreatedAt = new DateTimeOffset(new DateTime(2025, 11, 19, 6, 56, 52, 898, DateTimeKind.Unspecified).AddTicks(7047), new TimeSpan(0, 0, 0, 0, 0)),
-                            CreatedBy = 0L,
+                            CreatedAt = new DateTimeOffset(new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            CreatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
                             Email = "sara@gmail.com",
                             FirstName = "Sara",
                             LastName = "Rasoulian",
-                            LastUpdatedAt = new DateTimeOffset(new DateTime(2025, 11, 19, 6, 56, 52, 898, DateTimeKind.Unspecified).AddTicks(7049), new TimeSpan(0, 0, 0, 0, 0)),
-                            LastUpdatedBy = 0L,
-                            Password = "123456",
+                            LastUpdatedAt = new DateTimeOffset(new DateTime(2025, 1, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), new TimeSpan(0, 0, 0, 0, 0)),
+                            LastUpdatedBy = new Guid("00000000-0000-0000-0000-000000000000"),
+                            Password = "100000.ABEiM0RVZneImaq7zN3u/w==.HUT4eYVMXnd90ByCddWLHpducDiuKGD9gtadHS89YQs=",
                             UserName = "sara"
                         });
                 });

@@ -7,6 +7,7 @@ using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 using System.Text;
 using Microsoft.IdentityModel.Tokens;
+using System.Security.Cryptography;
 
 namespace Application.Queries;
 public class LoginQueryHandler : IQueryHandler<LoginQuery, LoginResult>
@@ -24,17 +25,15 @@ public class LoginQueryHandler : IQueryHandler<LoginQuery, LoginResult>
 
     public async Task<LoginResult> Handle(LoginQuery request, CancellationToken cancellationToken)
     {
-        var user = await _userRepository.GetAsync(request.UserName, request.Password);
-
+        var hashed = HashPassword(request.Password);
+        var user = await _userRepository.GetAsync(request.UserName, hashed);
         if (user is null)
         {
             throw new NotFoundException("User", request.UserName);
         }
 
         _logger.LogInformation("User with id {userId} logged in at {now}", user.Id, DateTime.UtcNow);
-
-        var token = GenerateToken(user.UserName, user.Email.Value, user.Id.Value.ToString());
-
+        var token = GenerateToken(user.UserName, user.Email.Value, user.Id.ToString());
         return new LoginResult(user, token);
     }
 
@@ -44,7 +43,6 @@ public class LoginQueryHandler : IQueryHandler<LoginQuery, LoginResult>
         var audience = _config["JwtSettings:Audience"];
         var key = _config["JwtSettings:Key"];
         var expiresMinutes = int.TryParse(_config["JwtSettings:ExpiresMinutes"], out var m) ? m :60;
-
         var claims = new List<Claim>
         {
             new(JwtRegisteredClaimNames.Sub, userName),
@@ -52,17 +50,16 @@ public class LoginQueryHandler : IQueryHandler<LoginQuery, LoginResult>
             new("uid", userId),
             new(JwtRegisteredClaimNames.Jti, Guid.NewGuid().ToString())
         };
-
         var signingKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(key!));
         var creds = new SigningCredentials(signingKey, SecurityAlgorithms.HmacSha256);
-
-        var token = new JwtSecurityToken(
-            issuer: issuer,
-            audience: audience,
-            claims: claims,
-            expires: DateTime.UtcNow.AddMinutes(expiresMinutes),
-            signingCredentials: creds);
-
+        var token = new JwtSecurityToken(issuer, audience, claims, expires: DateTime.UtcNow.AddMinutes(expiresMinutes), signingCredentials: creds);
         return new JwtSecurityTokenHandler().WriteToken(token);
+    }
+
+    private static string HashPassword(string password)
+    {
+        using var sha = SHA256.Create();
+        var bytes = sha.ComputeHash(Encoding.UTF8.GetBytes(password));
+        return Convert.ToHexString(bytes);
     }
 }

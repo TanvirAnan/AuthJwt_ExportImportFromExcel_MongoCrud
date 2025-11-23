@@ -9,6 +9,8 @@ using Domain.Entites;
 using Domain.Interfaces;
 using Domain.ValueObjects;
 using Microsoft.Extensions.Logging;
+using System.Security.Cryptography;
+using System.Text;
 
 namespace Application.Commands
 {
@@ -25,27 +27,38 @@ namespace Application.Commands
 
         public async Task<CreateUserResult> Handle(CreateUserCommand request, CancellationToken cancellationToken)
         {
-            
             if (await _userRepository.ExistsByUserNameAsync(request.UserName))
             {
                 throw new BadRequestException($"Username '{request.UserName}' already exists.");
             }
 
-            var user = new User(
-                UserId.New(),
-                request.FirstName.Trim(),
-                request.LastName.Trim(),
-                request.UserName.Trim(),
-                new Email(request.Email),
-                request.Password 
-            );
+            var hashed = HashPassword(request.Password);
+
+            var user = new User
+            {
+                Id = Guid.NewGuid(),
+                FirstName = request.FirstName.Trim(),
+                LastName = request.LastName.Trim(),
+                UserName = request.UserName.Trim(),
+                Email = new Email(request.Email),
+                Password = hashed
+            };
 
             await _userRepository.AddAsync(user, cancellationToken);
             await _userRepository.SaveChangesAsync();
+            await _userRepository.SetCacheAsync(user);
 
             _logger.LogInformation("User created with id {UserId}", user.Id);
 
             return new CreateUserResult(user);
+        }
+
+        private static string HashPassword(string password)
+        {
+            // Simple SHA256 hash (NOTE: Not recommended for production; use a slow salted hash like PBKDF2/Argon2)
+            using var sha = SHA256.Create();
+            var bytes = sha.ComputeHash(Encoding.UTF8.GetBytes(password));
+            return Convert.ToHexString(bytes); // store as hex
         }
     }
 }

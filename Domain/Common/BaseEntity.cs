@@ -1,15 +1,15 @@
 ﻿namespace Domain.Common
 {
-    public abstract class BaseEntity<TId>
+    public abstract class BaseEntity<T>
     {
-        public TId Id { get;set; }
+        public T Id { get;set; }
         public DateTimeOffset CreatedAt { get; set; }
-        public long CreatedBy { get; set; }
+        public T CreatedBy { get; set; }
         public DateTimeOffset LastUpdatedAt { get; set; }
-        public long LastUpdatedBy
+        public T LastUpdatedBy
         {
             get; set;
         }
-        protected BaseEntity(TId id) => Id = id;
+   
     }
 }

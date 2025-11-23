@@ -1,4 +1,5 @@
 ﻿using Application.Commands;
+using Domain.ValueObjects;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -21,10 +22,10 @@ public class RegisterController : ControllerBase
     [AllowAnonymous]
     public async Task<IActionResult> Register([FromBody] RegisterRequest request, CancellationToken cancellationToken)
     {
-        var cmd = new CreateUserCommand(request.FirstName, request.LastName, request.UserName, request.Email, request.Password);
+        var cmd = new CreateUserCommand(request.FirstName, request.LastName, request.UserName, request.Email.Value, request.Password);
         var result = await _mediator.Send(cmd, cancellationToken);
-        return CreatedAtAction(nameof(Register), new { id = result.User.Id.Value }, result);
+        return CreatedAtAction(nameof(Register), new { id = result.User.Id }, result);
     }
 }
 
-public record RegisterRequest(string FirstName, string LastName, string UserName, string Email, string Password);
+public record RegisterRequest(string FirstName, string LastName, string UserName, Email Email, string Password);

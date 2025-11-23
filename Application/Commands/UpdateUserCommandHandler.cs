@@ -1,46 +1,49 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using BuildingBlocks.CQRS;
+﻿using BuildingBlocks.CQRS;
 using BuildingBlocks.Exceptions;
 using Domain.Interfaces;
 using Domain.ValueObjects;
 using Microsoft.Extensions.Logging;
+using System.Security.Cryptography;
+using System.Text;
 
-namespace Application.Commands
+namespace Application.Commands;
+
+public class UpdateUserCommandHandler : ICommandHandler<UpdateUserCommand, UpdateUserResult>
 {
-    public class UpdateUserCommandHandler : ICommandHandler<UpdateUserCommand, UpdateUserResult>
+    private readonly IUserRepository _userRepository;
+    private readonly ILogger<UpdateUserCommandHandler> _logger;
+
+    public UpdateUserCommandHandler(IUserRepository userRepository, ILogger<UpdateUserCommandHandler> logger)
     {
-        private readonly IUserRepository _userRepository;
-        private readonly ILogger<UpdateUserCommandHandler> _logger;
+        _userRepository = userRepository;
+        _logger = logger;
+    }
 
-        public UpdateUserCommandHandler(IUserRepository userRepository, ILogger<UpdateUserCommandHandler> logger)
+    public async Task<UpdateUserResult> Handle(UpdateUserCommand request, CancellationToken cancellationToken)
+    {
+        var existing = await _userRepository.GetAsync(request.UserName, HashPassword(request.Password));
+        if (existing is null)
         {
-            _userRepository = userRepository;
-            _logger = logger;
+            throw new NotFoundException("User", request.UserName);
         }
 
-        public async Task<UpdateUserResult> Handle(UpdateUserCommand request, CancellationToken cancellationToken)
-        {
-            // Identify user by username+password
-            var existing = await _userRepository.GetAsync(request.UserName, request.Password);
-            if (existing is null)
-            {
-                throw new NotFoundException("User", request.UserName);
-            }
+        existing.FirstName = request.FirstName.Trim();
+        existing.LastName = request.LastName.Trim();
+        existing.Email = new Email(request.Email);
 
-            existing.FirstName = request.FirstName.Trim();
-            existing.LastName = request.LastName.Trim();
-            existing.Email = new Email(request.Email);
+        _userRepository.Update(existing);
+        await _userRepository.SaveChangesAsync();
+        await _userRepository.SetCacheAsync(existing);
 
-            _userRepository.Update(existing);
-            await _userRepository.SaveChangesAsync();
+        _logger.LogInformation("User {UserId} updated", existing.Id);
 
-            _logger.LogInformation("User {UserId} updated", existing.Id);
+        return new UpdateUserResult(existing.Id);
+    }
 
-            return new UpdateUserResult(existing.Id);
-        }
+    private static string HashPassword(string password)
+    {
+        using var sha = SHA256.Create();
+        var bytes = sha.ComputeHash(Encoding.UTF8.GetBytes(password));
+        return Convert.ToHexString(bytes);
     }
 }

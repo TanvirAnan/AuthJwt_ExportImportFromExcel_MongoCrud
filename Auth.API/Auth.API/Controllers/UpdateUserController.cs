@@ -1,4 +1,5 @@
 ﻿using Application.Commands;
+using Domain.ValueObjects;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -41,11 +42,11 @@ public class UpdateUserController : ControllerBase
             request.FirstName,
             request.LastName,
             request.UserName,
-            request.Email,
+            request.Email.Value,
             request.Password);
         var result = await _mediator.Send(cmd, cancellationToken);
         return Ok(result);
     }
 }
 
-public record UpdateUserRequest(string FirstName, string LastName, string UserName, string Email, string Password);
+public record UpdateUserRequest(string FirstName, string LastName, string UserName, Email Email, string Password);

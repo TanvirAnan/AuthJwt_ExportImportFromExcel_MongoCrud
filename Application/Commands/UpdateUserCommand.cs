@@ -4,7 +4,6 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using BuildingBlocks.CQRS;
-using Domain.ValueObjects;
 
 namespace Application.Commands;
 
@@ -15,4 +14,4 @@ public record UpdateUserCommand(
     string Email,
     string Password) : ICommand<UpdateUserResult>;
 
-public record UpdateUserResult(UserId Id);
+public record UpdateUserResult(Guid Id);
