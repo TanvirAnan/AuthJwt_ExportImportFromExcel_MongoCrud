@@ -82,7 +82,7 @@ builder.Services
  };
  });
 
-// Require auth by default (use [AllowAnonymous] where needed)
+//Require auth by default (use [AllowAnonymous] where needed)
 builder.Services.AddAuthorization(options =>
 {
  options.FallbackPolicy = new AuthorizationPolicyBuilder()
@@ -110,12 +110,13 @@ using (var scope = app.Services.CreateScope())
  throw;
  }
 }
-
-if (app.Environment.IsDevelopment())
+app.UseSwagger();
+// UseSwaggerUI has an overload to allow configuring the UI page
+app.UseSwaggerUI(c =>
 {
- app.UseSwagger();
- app.UseSwaggerUI();
-}
+    // Add this line to explicitly set the endpoint
+    c.SwaggerEndpoint("/swagger/v1/swagger.json", "Auth API v1");
+});
 
 app.UseExceptionHandler(_ => { });
 app.UseHttpsRedirection();

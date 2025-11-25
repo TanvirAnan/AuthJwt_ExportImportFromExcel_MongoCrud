@@ -23,6 +23,7 @@
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="8.0.4" />
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL.NodaTime" Version="8.0.4" />
     <PackageReference Include="ClosedXML" Version="0.102.0" />
+    <PackageReference Include="EFCore.BulkExtensions" Version="7.6.0" />
   </ItemGroup>
 	
   <ItemGroup>
