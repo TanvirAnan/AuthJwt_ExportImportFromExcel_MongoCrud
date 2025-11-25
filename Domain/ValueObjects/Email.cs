@@ -1,36 +1,35 @@
-﻿namespace Domain.ValueObjects
+﻿namespace Domain.ValueObjects;
+
+public record Email
 {
-    public record Email
+    public string Value { get; private set; }
+
+    public Email(string value)
     {
-        public string Value { get; private set; }
+        if (!IsEmailValid(value))
+            throw new InvalidDataException("Email is invalid");
 
-        public Email(string value)
-        {
-            if (!IsEmailValid(value))
-                throw new InvalidDataException("Email is invalid");
-
-            Value = value.Trim().ToLower();
-        }
-
-        bool IsEmailValid(string value)
-        {
-            if (string.IsNullOrWhiteSpace(value))
-                return false;
-            if (!value.Contains('@'))
-                return false;
-            if (value.EndsWith("."))
-                return false;
-
-            try
-            {
-                var addr = new System.Net.Mail.MailAddress(value);
-                return addr.Address == value.Trim();
-            }
-            catch
-            {
-                return false;
-            }
-        }
-        public override string ToString() => Value.ToString();
+        Value = value.Trim().ToLower();
     }
+
+    private bool IsEmailValid(string value)
+    {
+        if (string.IsNullOrWhiteSpace(value))
+            return false;
+        if (!value.Contains('@'))
+            return false;
+        if (value.EndsWith("."))
+            return false;
+
+        try
+        {
+            var addr = new System.Net.Mail.MailAddress(value);
+            return addr.Address == value.Trim();
+        }
+        catch
+        {
+            return false;
+        }
+    }
+    public override string ToString() => Value;
 }

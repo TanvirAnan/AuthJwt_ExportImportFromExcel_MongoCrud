@@ -1,8 +1,8 @@
 ﻿using BuildingBlocks.CQRS;
-using Application.Constants;
-using Domain.Entites;
 using Domain.ValueObjects;
 using FluentValidation;
+using Domain.Entities;
+using Application.Constants;
 
 namespace Application.Commands;
 

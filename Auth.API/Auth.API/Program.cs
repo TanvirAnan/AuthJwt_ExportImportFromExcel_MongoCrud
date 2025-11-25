@@ -1,8 +1,6 @@
 using BuildingBlocks.Behaviors;
 using BuildingBlocks.Exceptions.Handler;
 using Infrastructure.DbContexts;
-using Infrastructure.Repositories;
-using Domain.Interfaces;
 using FluentValidation;
 using MediatR;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
@@ -12,6 +10,9 @@ using Microsoft.Extensions.Caching.StackExchangeRedis;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
+using Domain.Interfaces;
+using Application.Commands;
+using Infrastructure.Repositories;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -35,11 +36,10 @@ builder.Services.AddSwaggerGen(c =>
  c.AddSecurityRequirement(new OpenApiSecurityRequirement { { bearer, Array.Empty<string>() } });
 });
 
-
 builder.Services.AddExceptionHandler<CustomExceptionHandler>();
 
 
-var appAssembly = typeof(Application.Commands.CreateUserCommand).Assembly;
+var appAssembly = typeof(CreateUserCommand).Assembly;
 builder.Services.AddMediatR(cfg =>
 {
  cfg.RegisterServicesFromAssembly(appAssembly);
@@ -89,6 +89,7 @@ builder.Services.AddAuthorization(options =>
 });
 
 builder.Services.AddScoped<IUserRepository, UserRepository>();
+builder.Services.AddScoped<IProductRepository, ProductRepository>();
 
 var app = builder.Build();
 

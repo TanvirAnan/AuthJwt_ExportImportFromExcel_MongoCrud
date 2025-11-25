@@ -22,7 +22,226 @@ namespace Infrastructure.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
-            modelBuilder.Entity("Domain.Entites.User", b =>
+            modelBuilder.Entity("Domain.Entities.Product", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("AdminRemarks")
+                        .HasColumnType("text");
+
+                    b.Property<int>("ApprovalStatusId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("BoxItems")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Brand")
+                        .HasColumnType("text");
+
+                    b.Property<int?>("BrandId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("CategoryId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("CreatedBy")
+                        .HasColumnType("uuid");
+
+                    b.Property<int?>("CurrentStockQty")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("DescriptionBn")
+                        .HasColumnType("text");
+
+                    b.Property<string>("DescriptionEn")
+                        .HasColumnType("text");
+
+                    b.Property<string>("FreeItems")
+                        .HasColumnType("text");
+
+                    b.Property<decimal?>("FreeShippingEligiblityAmount")
+                        .HasColumnType("numeric");
+
+                    b.Property<DateTimeOffset?>("FreeShippingEndAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTimeOffset?>("FreeShippingStartAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("HighlightBn")
+                        .HasColumnType("text");
+
+                    b.Property<string>("HighlightEn")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Images")
+                        .HasColumnType("text");
+
+                    b.Property<int?>("InhouseQuantity")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("InventoryQuantity")
+                        .HasColumnType("integer");
+
+                    b.Property<bool?>("IsCartupFast")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool?>("IsConsignment")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool?>("IsFreeShippingApplied")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool?>("IsInInventory")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool?>("IsInventorySeller")
+                        .HasColumnType("boolean");
+
+                    b.Property<DateTimeOffset>("LastUpdatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<Guid>("LastUpdatedBy")
+                        .HasColumnType("uuid");
+
+                    b.Property<int?>("LowStockQty")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("MaxOrderQty")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("MinOrderQty")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("NameBn")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("NameEn")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int?>("NumberOfOrder")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal?>("PackageHeightInCm")
+                        .HasColumnType("numeric(18,2)");
+
+                    b.Property<decimal?>("PackageLengthInCm")
+                        .HasColumnType("numeric(18,2)");
+
+                    b.Property<decimal?>("PackageWeightInKg")
+                        .HasColumnType("numeric(18,3)");
+
+                    b.Property<decimal?>("PackageWidthInCm")
+                        .HasColumnType("numeric(18,2)");
+
+                    b.Property<string>("ParentSku")
+                        .HasColumnType("text");
+
+                    b.Property<decimal?>("PriceMRP")
+                        .HasColumnType("numeric(18,2)");
+
+                    b.Property<string>("ProductAttributes")
+                        .HasColumnType("text");
+
+                    b.Property<bool?>("Refundable")
+                        .HasColumnType("boolean");
+
+                    b.Property<int>("SellerId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("SellerSKU")
+                        .HasColumnType("text");
+
+                    b.Property<string>("ShopSKU")
+                        .HasColumnType("text");
+
+                    b.Property<bool?>("ShowStockQuantity")
+                        .HasColumnType("boolean");
+
+                    b.Property<bool?>("ShowTextOnly")
+                        .HasColumnType("boolean");
+
+                    b.Property<string>("Slug")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int?>("SoldItemCount")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTimeOffset?>("SpecialEndDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<decimal?>("SpecialPrice")
+                        .HasColumnType("numeric(18,2)");
+
+                    b.Property<DateTimeOffset?>("SpecialStartDate")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<int?>("StatusId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Tags")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Thumbnail")
+                        .HasColumnType("text");
+
+                    b.Property<int?>("TotalStockQuantity")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Unit")
+                        .HasColumnType("text");
+
+                    b.Property<int?>("UnitId")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("VariantAttributeId1")
+                        .HasColumnType("integer");
+
+                    b.Property<int?>("VariantAttributeId2")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("VariantAttributeValue1")
+                        .HasColumnType("text");
+
+                    b.Property<string>("VariantAttributeValue2")
+                        .HasColumnType("text");
+
+                    b.Property<string>("VariantImages")
+                        .HasColumnType("text");
+
+                    b.Property<string>("VariantName")
+                        .HasColumnType("text");
+
+                    b.Property<string>("VideoUrl")
+                        .HasColumnType("text");
+
+                    b.Property<int?>("WarrantyPeriod")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("WarrantyPolicyBn")
+                        .HasColumnType("text");
+
+                    b.Property<string>("WarrantyPolicyEn")
+                        .HasColumnType("text");
+
+                    b.Property<int?>("WarrantyType")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Slug");
+
+                    b.ToTable("Products");
+                });
+
+            modelBuilder.Entity("Domain.Entities.User", b =>
                 {
                     b.Property<Guid>("Id")
                         .HasColumnType("uuid");

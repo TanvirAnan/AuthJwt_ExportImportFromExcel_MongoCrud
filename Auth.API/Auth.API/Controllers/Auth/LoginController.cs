@@ -3,7 +3,7 @@ using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace Auth.API.Controllers;
+namespace Auth.API.Controllers.Auth;
 
 [ApiController]
 [Route("api/[controller]")]

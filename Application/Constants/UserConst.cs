@@ -1,6 +1,4 @@
-﻿
-
-namespace Application.Constants;
+﻿namespace Application.Constants;
 public static class UserConsts
 {
     public const int NameMaxLength = 50;

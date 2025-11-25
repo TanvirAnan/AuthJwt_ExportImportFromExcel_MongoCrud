@@ -1,6 +1,6 @@
 ﻿using Application.Constants;
 using BuildingBlocks.CQRS;
-using Domain.Entites;
+using Domain.Entities;
 using FluentValidation;
 using MediatR;
 

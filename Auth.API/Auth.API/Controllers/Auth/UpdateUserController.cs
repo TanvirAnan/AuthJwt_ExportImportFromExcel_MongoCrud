@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using System.IdentityModel.Tokens.Jwt;
 using System.Security.Claims;
 
-namespace Auth.API.Controllers;
+namespace Auth.API.Controllers.Auth;
 
 [ApiController]
 [Route("api/[controller]")]
