@@ -1,5 +1,6 @@
-﻿using Domain.Entities;
-using Domain.ValueObjects;
+﻿using Domain.Entities.ProductEntity;
+using Domain.Entities.UserEntity;
+using Domain.ValueObjects.UserValueObject;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
 using System.Security.Cryptography;

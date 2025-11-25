@@ -10,9 +10,11 @@ using Microsoft.Extensions.Caching.StackExchangeRedis;
 using Microsoft.IdentityModel.Tokens;
 using Microsoft.OpenApi.Models;
 using System.Text;
-using Domain.Interfaces;
-using Application.Commands;
-using Infrastructure.Repositories;
+using Domain.Interfaces.IProduct;
+using Domain.Interfaces.IUser;
+using Infrastructure.Repositories.ProdcutRepo;
+using Infrastructure.Repositories.UserRepo;
+using Application.Commands.UserCommands;
 
 var builder = WebApplication.CreateBuilder(args);
 
