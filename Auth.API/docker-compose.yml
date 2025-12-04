@@ -1,0 +1,8 @@
+services:
+  task.api:
+    image: ${DOCKER_REGISTRY-}taskapi
+    build:
+      context: ..
+      dockerfile: Auth.API/Auth.API/Dockerfile
+
+

@@ -26,7 +26,7 @@ public class ProductRepository : IProductRepository
         var bulkConfig = new BulkConfig
         {
             PreserveInsertOrder = true,
-            SetOutputIdentity = false,
+            SetOutputIdentity = true,
             BatchSize = 500,
         };
         await using var tx = await _dbContext.Database.BeginTransactionAsync(cancellationToken);

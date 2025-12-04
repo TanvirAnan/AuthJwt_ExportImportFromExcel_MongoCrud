@@ -129,7 +129,7 @@ public sealed class ImportProductsFromExcelCommandHandler : ICommandHandler<Impo
         //    var batch = products.Skip(i).Take(batchSize).ToList();
         //    try
         //    {
-        //        efCoreMs += await _repository.BulkInsertUsingEfCoreAndRollbackAsync(batch, cancellationToken);
+         //    efCoreMs += await _repository.BulkInsertUsingEfCoreAndRollbackAsync(batch, cancellationToken);
 
         //    }
         //    catch { }

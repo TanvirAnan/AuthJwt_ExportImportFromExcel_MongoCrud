@@ -1,30 +1,42 @@
-# See https://aka.ms/customizecontainer to learn how to customize your debug container and how Visual Studio uses this Dockerfile to build your images for faster debugging.
+# Dockerfile for Task.API (.NET 8)
 
-# This stage is used when running from VS in fast mode (Default for Debug configuration)
+# Base runtime
 FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
-USER $APP_UID
 WORKDIR /app
+# Expose HTTP port
 EXPOSE 8080
-EXPOSE 8081
+# Bind Kestrel to8080
+ENV ASPNETCORE_URLS=http://+:8080
 
-
-# This stage is used to build the service project
+# Build stage
 FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
 ARG BUILD_CONFIGURATION=Release
 WORKDIR /src
-COPY ["Auth.API/Auth.API.csproj", "Auth.API/"]
-RUN dotnet restore "./Auth.API/Auth.API.csproj"
-COPY . .
-WORKDIR "/src/Auth.API"
-RUN dotnet build "./Auth.API.csproj" -c $BUILD_CONFIGURATION -o /app/build
 
-# This stage is used to publish the service project to be copied to the final stage
+# Copy csproj files with correct paths relative to repo root
+COPY ["Auth.API/Auth.API/Task.API.csproj", "Auth.API/Auth.API/"]
+COPY ["Application/Application.csproj", "Application/"]
+COPY ["Infrastructure/Infrastructure.csproj", "Infrastructure/"]
+COPY ["Domain/Domain.csproj", "Domain/"]
+COPY ["Auth.API/BuildingBlocks/BuildingBlocks/BuildingBlocks.csproj", "Auth.API/BuildingBlocks/BuildingBlocks/"]
+
+# Restore
+RUN dotnet restore "Auth.API/Auth.API/Task.API.csproj"
+
+# Copy all source
+COPY . .
+
+# Build
+WORKDIR "/src/Auth.API/Auth.API"
+RUN dotnet build "Task.API.csproj" -c $BUILD_CONFIGURATION -o /app/build
+
+# Publish
 FROM build AS publish
 ARG BUILD_CONFIGURATION=Release
-RUN dotnet publish "./Auth.API.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
+RUN dotnet publish "Task.API.csproj" -c $BUILD_CONFIGURATION -o /app/publish /p:UseAppHost=false
 
-# This stage is used in production or when running from VS in regular mode (Default when not using the Debug configuration)
+# Final image
 FROM base AS final
 WORKDIR /app
 COPY --from=publish /app/publish .
-ENTRYPOINT ["dotnet", "Auth.API.dll"]
+ENTRYPOINT ["dotnet", "Task.API.dll"]

@@ -1,0 +1,76 @@
+version: "3.8"
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres
+    environment:
+      - POSTGRES_DB=AuthenticationDb
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=tanviranan23..
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: redis
+    command: ["redis-server", "--appendonly", "yes"]
+    volumes:
+      - redis_data:/data
+    ports:
+      - "6381:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  mongo:
+    container_name: mongo
+    image: mongo:7
+    restart: always
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo_data:/data/db
+
+  task.api:
+    container_name: task.api
+    depends_on:
+      mongo:
+        condition: service_started
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      - ASPNETCORE_ENVIRONMENT=Development
+      - ASPNETCORE_HTTP_PORTS=8080
+      - ConnectionStrings__Database=Host=postgres;Port=5432;Database=AuthenticationDb;Username=postgres;Password=tanviranan23..;Include Error Detail=true
+      - ConnectionStrings__Redis=redis:6379
+      - Mongo__ConnectionString=mongodb://mongo:27017
+      - Mongo__Database=AuthDb
+      - Mongo__CartsCollection=carts
+      - JwtSettings__Issuer=Auth.Api
+      - JwtSettings__Audience=Auth.Api.Client
+      - JwtSettings__Key=super-secret-development-key-change-me-please-0123456789
+      - JwtSettings__ExpiresMinutes=60
+    ports:
+      - "6003:8080"
+    volumes:
+      - ${APPDATA}/Microsoft/UserSecrets:/home/app/.microsoft/usersecrets:ro
+      - ${APPDATA}/Microsoft/UserSecrets:/root/.microsoft/usersecrets:ro
+      - ${APPDATA}/ASP.NET/Https:/home/app/.aspnet/https:ro
+      - ${APPDATA}/ASP.NET/Https:/root/.aspnet/https:ro
+
+volumes:
+  mongo_data:
+  postgres_data:
+  redis_data:

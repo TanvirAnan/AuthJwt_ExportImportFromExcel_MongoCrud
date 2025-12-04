@@ -15,6 +15,7 @@ using Domain.Interfaces.IUser;
 using Infrastructure.Repositories.ProdcutRepo;
 using Infrastructure.Repositories.UserRepo;
 using Application.Commands.UserCommands;
+using Infrastructure.Extensions; // add mongo DI
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -40,7 +41,6 @@ builder.Services.AddSwaggerGen(c =>
 
 builder.Services.AddExceptionHandler<CustomExceptionHandler>();
 
-
 var appAssembly = typeof(CreateUserCommand).Assembly;
 builder.Services.AddMediatR(cfg =>
 {
@@ -59,6 +59,9 @@ builder.Services.AddStackExchangeRedisCache(options =>
  options.Configuration = builder.Configuration.GetConnectionString("Redis");
  options.InstanceName = "auth:";
 });
+
+// Mongo infrastructure
+builder.Services.AddMongoInfrastructure(builder.Configuration);
 
 // JWT auth
 var jwt = builder.Configuration.GetSection("JwtSettings");
@@ -114,8 +117,8 @@ app.UseSwagger();
 // UseSwaggerUI has an overload to allow configuring the UI page
 app.UseSwaggerUI(c =>
 {
-    // Add this line to explicitly set the endpoint
-    c.SwaggerEndpoint("/swagger/v1/swagger.json", "Auth API v1");
+ // Add this line to explicitly set the endpoint
+ c.SwaggerEndpoint("/swagger/v1/swagger.json", "Auth API v1");
 });
 
 app.UseExceptionHandler(_ => { });
