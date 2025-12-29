@@ -6,7 +6,7 @@ using System.Reflection;
 using System.Security.Cryptography;
 
 namespace Infrastructure.DbContexts;
-
+//Comments
 public class ApplicationDbContext : DbContext
 {
     public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options) { }
